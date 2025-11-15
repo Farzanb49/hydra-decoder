@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: hydra-serve }
+spec:
+  replicas: {{ .Values.serve.replicas }}
+  selector: { matchLabels: { app: hydra-serve } }
+  template:
+    metadata: { labels: { app: hydra-serve } }
+    spec:
+      containers:
+      - name: serve
+        image: {{ .Values.image.serve }}
+        ports:
+        - containerPort: 8000

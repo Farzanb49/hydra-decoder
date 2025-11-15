@@ -1,0 +1,9 @@
+image:
+  serve: hydra-serve/serve:latest
+  gateway: hydra-serve/gateway:latest
+gateway:
+  service:
+    type: ClusterIP
+    port: 50051
+serve:
+  replicas: 2

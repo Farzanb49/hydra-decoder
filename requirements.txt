@@ -1,0 +1,13 @@
+torch
+jax[cuda]==0.4.35 ; platform_system!="Windows"
+flax
+optax
+ray[default]
+fastapi
+uvicorn
+pybind11
+numpy
+protobuf
+ml-dtypes
+pydantic
+prometheus-client

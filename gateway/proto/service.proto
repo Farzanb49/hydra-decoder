@@ -1,0 +1,17 @@
+syntax = "proto3";
+package hydra;
+
+service GenerateService {
+  rpc Generate (GenerateRequest) returns (stream GenerateToken);
+}
+
+message GenerateRequest {
+  string backend = 1; // "torch" or "jax"
+  repeated int32 tokens = 2;
+  int32 max_new_tokens = 3;
+}
+
+message GenerateToken {
+  int32 token_id = 1;
+  float prob = 2;
+}
